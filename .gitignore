@@ -1,0 +1,8 @@
+*.o
+src/*.o
+main.c
+strlen
+test.asm
+test.sh
+fclean.sh
+wow.asm

@@ -5,26 +5,19 @@
 ## Makefile
 ##
 
-SRC     =	test.asm
+SRC     =	src/strlen.asm
 
-SRC2		=	printf.asm
+OBJ = ${SRC:.asm=.o}
 
-NAME = executable
+%.o: %.asm
+	nasm -f elf64 $<
 
-NAME2 = printf
+NAME = libasm.so
 
-$(NAME):	
-			nasm -f elf64 $(SRC)
-			ld -g -o $(NAME) *.o
-
-$(NAME2):	
-			nasm -f elf64 $(SRC2)
-			ld -g -o $(NAME2) *.o
-
+$(NAME):	${OBJ}
+		ld -fPIC -shared ${OBJ} -o ${NAME}
 
 all:    $(NAME)
-
-exe:	$(NAME2)
 
 clean:
 	rm -f *.o
