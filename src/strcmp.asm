@@ -19,5 +19,5 @@ not_same:
     ret
 
 return_value:
-    mov rax, -1
+    mov rax, 1
     ret
