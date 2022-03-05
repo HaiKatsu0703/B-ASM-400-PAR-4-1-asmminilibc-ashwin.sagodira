@@ -4,22 +4,31 @@ section .text
 strrchr:
     xor rax, rax
     xor rbx, rbx
-    xor rcx, rcx
+    cmp rdi, 0
+    je return_null
+    jmp loop
+
+inc:
+    mov rax, rbx
 
 loop:
-    movsx eax, byte [rdi + rbx]
-    cmp eax, 0
+    cmp byte [rdi + rbx], 0
     je give_left
-    cmp eax, esi
-    mov rcx, rbx
     inc rbx
-    jne loop
+    cmp byte [rdi + rbx], sil
+    je inc
+    jmp loop
 
 give_left:
-    movsx eax, byte [rdi + rcx]
+    cmp rax, 48
+    je return_null
+    add rdi, rax
     mov rax, rdi
-    add rax, rcx
     je return_value
 
 return_value:
+    ret
+
+return_null:
+    mov rax, 0
     ret

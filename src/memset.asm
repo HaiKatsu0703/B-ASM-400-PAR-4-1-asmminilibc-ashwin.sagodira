@@ -8,10 +8,10 @@ memset:
 loop:
     cmp rbx,rdx
     je return_value
+    mov byte [rdi + rbx], sil
     inc rbx
-    je loop
+    jmp loop
 
 return_value:
-    movsx eax, byte [rdi + rbx]
     mov rax, rdi
     ret

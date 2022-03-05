@@ -15,7 +15,7 @@ loop:
     jmp loop
 
 not_same:
-    mov rax, 0
+    mov rax, 48
     ret
 
 return_value:
