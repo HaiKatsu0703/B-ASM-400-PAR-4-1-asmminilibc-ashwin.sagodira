@@ -21,7 +21,7 @@ loop_rbx:
     cmp byte [rsi + rbx], 0
     je loop_rax
     inc rbx
-    sub rax, rax
+    xor rax, rax
     jmp loop_rbx
 
 loop_rax:

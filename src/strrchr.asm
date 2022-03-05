@@ -20,7 +20,7 @@ loop:
     jmp loop
 
 give_left:
-    cmp rax, 48
+    cmp rax, 0
     je return_null
     add rdi, rax
     mov rax, rdi

@@ -6,23 +6,21 @@ strncmp:
 
 loop:
     cmp byte [rdi + rax], 0
-    je return_value
-    cmp byte [rsi + rax], 0
-    je return_value
+    je check
     cmp rax, rdx
     je check
     inc rax
     jmp loop
 
 check:
-    cmp rdi, rsi
-    je not_same
+    cmp byte [rdi + rax], sil
+    je same
     jmp return_value
 
-not_same:
-    mov rax, 0
+same:
+    xor rax, rax
     ret
 
 return_value:
-    mov rax, 1
+    mov rax, -1
     ret
