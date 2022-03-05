@@ -4,39 +4,32 @@ section .text
 strcmp:
     xor rax, rax
     xor rbx, rbx
+    xor r8, r8
 
 loop:
     cmp byte [rdi + rax], 0
-    je return_value
-    cmp byte [rsi + rax], 0
-    je return_value
-    cmp rdi, rsi
-    je same
-    inc rax
-    jmp loop
-
-same:
-    mov rax, 0
-    ret
-
-inc:
-    inc rax
-incr:
-    inc rbx
-
-loop_rax:
-    cmp byte [rdi + rax], 0
-    je inc
-    cmp byte [rdi + rax - 1], 0
     je loop_rbx
-    jmp loop_rax
+    cmp byte [rsi + r8], 0
+    je loop_rbx
+    cmp rdi, rsi
+    jne loop_rbx
+    inc rax
+    inc r8
+    jmp loop
 
 loop_rbx:
     cmp byte [rsi + rbx], 0
-    je incr
-    cmp byte [rsi + rbx - 1], 0
-    je return_value
+    je loop_rax
+    inc rbx
+    sub rax, rax
     jmp loop_rbx
+
+loop_rax:
+    cmp byte [rdi + rax], 0
+    je return_value
+    inc rax
+    jmp loop_rax
+
 
 return_value:
     sub rax, rbx
