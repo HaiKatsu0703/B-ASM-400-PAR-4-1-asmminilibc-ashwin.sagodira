@@ -24,5 +24,5 @@ return_value:
     ret
 
 return_null:
-    xor rax, rax
+    mov rax, 0
     ret
