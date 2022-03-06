@@ -5,7 +5,18 @@
 ## Makefile
 ##
 
-SRC     =	src/strlen.asm
+SRC     =	src/memcpy.asm	\
+			src/memmove.asm	\
+			src/memset.asm	\
+			src/strcasecmp.asm	\
+			src/strchr.asm	\
+			src/strcmp.asm	\
+			src/strcspn.asm	\
+			src/strlen.asm	\
+			src/strncmp.asm	\
+			src/strpbrk.asm	\
+			src/strrchr.asm	\
+			src/strstr.asm
 
 OBJ = ${SRC:.asm=.o}
 
@@ -20,7 +31,7 @@ $(NAME):	${OBJ}
 all:    $(NAME)
 
 clean:
-	rm -f *.o
+	rm -f ${OBJ}
 
 fclean: clean
 	rm -f $(NAME)
