@@ -15,8 +15,8 @@ loop:
     je return_value
     cmp byte [rsi + rax], 0
     je return_value
-    mov r8b, [rsi + rax]
-    cmp r8b, [rdi + rax]
+    mov r9b, [rsi + rax]
+    cmp r9b, [rdi + rax]
     jne not_same
     inc rax
     jmp loop
@@ -26,9 +26,9 @@ return_value:
     ret
 
 not_same:
-    mov r9b, [rsi + rax]
-    sub r9b, r8b
-    mov rax, r9b
+    mov r8b, [rdi + rax]
+    sub r8b, [rsi + rax]
+    movsx rax, r8b
     ret
 
 return_null:
