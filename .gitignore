@@ -6,3 +6,6 @@ test.asm
 test.sh
 fclean.sh
 wow.asm
+a.out
+main_test.c
+exe
